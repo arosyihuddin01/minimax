@@ -1,0 +1,366 @@
+==============================================
+AI TRADING PLATFORM - DEPLOYMENT INSTRUCTIONS
+==============================================
+
+METODE 1: DEPLOY VIA VERCEL DASHBOARD (TERCEPAT & TERMUDAH)
+------------------------------------------------------------
+
+Langkah 1: Persiapan
+-------------------
+1. Buka https://vercel.com
+2. Buat akun (gratis) jika belum punya
+3. Login ke dashboard
+
+Langkah 2: Upload Project
+-------------------------
+1. Klik tombol "Add New Project" di dashboard
+2. Pilih "Import Third-Party Git Repository" ATAU "Upload"
+3. Jika upload manual:
+   - Zip folder ai-trading-platform (TANPA node_modules dan .next)
+   - Upload file zip
+4. Vercel akan otomatis detect Next.js project
+
+Langkah 3: Configure Environment Variables (PENTING!)
+-----------------------------------------------------
+SEBELUM klik deploy, set environment variables:
+
+1. Scroll ke bagian "Environment Variables"
+
+2. Tambahkan variable pertama:
+   Name: NEXT_PUBLIC_SUPABASE_URL
+   Value: https://qopxlwhyfggwwplrtvoj.supabase.co
+   Klik "Add"
+
+3. Tambahkan variable kedua:
+   Name: NEXT_PUBLIC_SUPABASE_ANON_KEY  
+   Value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvcHhsd2h5Zmdnd3dwbHJ0dm9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEwMjQzODYsImV4cCI6MjA2NjYwMDM4Nn0.2kVuuJz9zgfKwQ5z5jj4ZinQZEQOGc6E7-5zCBDjYCs
+   Klik "Add"
+
+Langkah 4: Deploy
+-----------------
+1. Klik tombol "Deploy" (biru)
+2. Tunggu proses build (biasanya 2-4 menit)
+3. Vercel akan show progress real-time
+4. Setelah selesai, akan muncul "Congratulations!"
+5. Klik "Visit" untuk buka aplikasi
+
+Langkah 5: Test Aplikasi
+------------------------
+URL aplikasi: https://[nama-project].vercel.app
+
+Test semua fitur:
+1. Buka /auth/signin - Test login page
+2. Buka /auth/signup - Test signup page
+3. Buka /auth/forgot-password - Test forgot password
+4. Coba sign up dengan email baru
+5. Coba login dengan credentials
+6. Coba forgot password flow
+7. Coba akses /dashboard (harus redirect jika belum login)
+
+
+=================================================================
+METODE 2: DEPLOY VIA VERCEL CLI (UNTUK DEVELOPER)
+=================================================================
+
+Langkah 1: Install Vercel CLI
+------------------------------
+npm i -g vercel
+
+Langkah 2: Login
+----------------
+vercel login
+
+(Akan buka browser untuk login)
+
+Langkah 3: Deploy
+------------------
+cd /workspace/ai-trading-platform
+vercel
+
+Follow wizard:
+- Set up and deploy? Yes
+- Which scope? (pilih account Anda)
+- Link to existing project? No
+- Project name? ai-trading-platform (atau nama lain)
+- Directory? ./ (enter)
+- Override settings? No
+
+Langkah 4: Set Environment Variables
+-------------------------------------
+vercel env add NEXT_PUBLIC_SUPABASE_URL
+(paste value saat diminta)
+
+vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
+(paste value saat diminta)
+
+Langkah 5: Deploy to Production
+--------------------------------
+vercel --prod
+
+Selesai! URL akan ditampilkan di terminal.
+
+
+=================================================================
+METODE 3: DEPLOY VIA RAILWAY
+=================================================================
+
+Langkah 1: Persiapan
+-------------------
+1. Buka https://railway.app
+2. Buat akun (gratis)
+3. Login ke dashboard
+
+Langkah 2: Create New Project
+-----------------------------
+1. Klik "New Project"
+2. Pilih "Deploy from GitHub repo" atau "Empty Project"
+3. Jika empty: pilih "Deploy from GitHub repo" nanti
+
+Langkah 3: Upload/Connect
+-------------------------
+Option A - GitHub:
+  - Connect GitHub account
+  - Pilih repository (jika sudah push ke GitHub)
+
+Option B - Upload:
+  - Railway tidak support upload langsung
+  - Harus via Git atau CLI
+
+Langkah 4: Configure
+--------------------
+1. Railway akan auto-detect Next.js
+2. Pergi ke Settings → Variables
+3. Add environment variables:
+   NEXT_PUBLIC_SUPABASE_URL = https://qopxlwhyfggwwplrtvoj.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+Langkah 5: Deploy
+-----------------
+1. Railway akan otomatis deploy
+2. Pergi ke Settings → Generate Domain
+3. Railway akan berikan URL public
+
+Langkah 6: Test
+---------------
+Buka URL yang diberikan dan test semua fitur.
+
+
+=================================================================
+METODE 4: DEPLOY VIA RENDER
+=================================================================
+
+Langkah 1: Persiapan
+-------------------
+1. Buka https://render.com
+2. Buat akun (gratis)
+3. Login ke dashboard
+
+Langkah 2: Create Web Service
+-----------------------------
+1. Klik "New +" → "Web Service"
+2. Connect GitHub repository (recommended)
+   - Authorize Render untuk access GitHub
+   - Pilih repository
+
+Langkah 3: Configure Build
+---------------------------
+Name: ai-trading-platform
+Environment: Node
+Region: Singapore (atau terdekat)
+Branch: main (atau branch Anda)
+
+Build Command:
+npm install && npm run build
+
+Start Command:
+npm start
+
+Langkah 4: Environment Variables
+---------------------------------
+Scroll ke "Environment Variables" section
+
+Add variable:
+NEXT_PUBLIC_SUPABASE_URL
+https://qopxlwhyfggwwplrtvoj.supabase.co
+
+Add variable:
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvcHhsd2h5Zmdnd3dwbHJ0dm9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTEwMjQzODYsImV4cCI6MjA2NjYwMDM4Nn0.2kVuuJz9zgfKwQ5z5jj4ZinQZEQOGc6E7-5zCBDjYCs
+
+Langkah 5: Deploy
+-----------------
+1. Klik "Create Web Service"
+2. Render akan build dan deploy
+3. Tunggu sampai status "Live"
+4. URL: https://[service-name].onrender.com
+
+
+=================================================================
+TROUBLESHOOTING COMMON ISSUES
+=================================================================
+
+Issue: Build Failed - Node Version
+-----------------------------------
+Error: "Node version not supported"
+Fix: Platform harus menggunakan Node >= 20.9.0
+     - Vercel: Otomatis menggunakan Node 20+
+     - Railway: Otomatis detect
+     - Render: Set di Environment
+
+Issue: Environment Variables Not Working
+-----------------------------------------
+Error: "Cannot connect to Supabase"
+Fix: 
+1. Verify env vars di dashboard
+2. Pastikan nama EXACT (case-sensitive)
+3. Restart deployment
+4. Clear build cache
+
+Issue: Page Not Found (404)
+----------------------------
+Error: Routes tidak ditemukan
+Fix:
+1. Pastikan build berhasil
+2. Check output directory: .next
+3. Verify framework: Next.js
+4. Re-deploy
+
+Issue: Google OAuth Not Working
+--------------------------------
+Error: "OAuth redirect mismatch"
+Fix:
+1. Setup di Supabase Dashboard → Auth → Providers
+2. Enable Google provider
+3. Add callback URL: https://qopxlwhyfggwwplrtvoj.supabase.co/auth/v1/callback
+4. Get credentials dari Google Cloud Console
+5. Update di Supabase
+
+Issue: Forgot Password Email Not Sent
+--------------------------------------
+Error: Email tidak terkirim
+Fix:
+1. Check spam folder
+2. Verify email di Supabase (Auth → Email Templates)
+3. Supabase free tier menggunakan email mereka (bisa delay)
+4. Untuk production: Setup custom SMTP
+
+Issue: CSS Not Loading
+-----------------------
+Error: Styling tidak muncul
+Fix:
+1. Clear browser cache
+2. Hard reload (Ctrl+Shift+R)
+3. Check build logs untuk errors
+4. Verify TailwindCSS v4 installed
+
+
+=================================================================
+POST-DEPLOYMENT TESTING CHECKLIST
+=================================================================
+
+□ Authentication
+  □ Sign up dengan email baru berhasil
+  □ Verification email terkirim (check spam)
+  □ Sign in dengan email/password berhasil
+  □ Google OAuth login bekerja (jika setup)
+  □ Forgot password email terkirim
+  □ Reset password dari link email berhasil
+  □ Login dengan password baru berhasil
+  □ Logout berhasil clear session
+  □ Protected routes redirect ke login
+
+□ UI/UX
+  □ Dark theme konsisten (#101010)
+  □ Input fields terlihat jelas (#FFF8E1)
+  □ Blue accent colors (#3b82f6)
+  □ Split-screen layout di desktop
+  □ Responsive di mobile
+  □ Loading states muncul
+  □ Error messages tampil dengan jelas
+  □ Success messages tampil
+  □ Password toggle bekerja
+  □ Form validation real-time
+
+□ Database
+  □ User baru masuk ke table profiles
+  □ Hanya 9 tabel yang ada
+  □ RLS policies mencegah akses unauthorized
+
+□ Performance
+  □ Page load < 3 detik
+  □ Smooth transitions
+  □ No console errors
+  □ No broken images/icons
+
+
+=================================================================
+GOOGLE OAUTH SETUP (OPTIONAL)
+=================================================================
+
+Di Supabase Dashboard:
+----------------------
+1. Buka https://supabase.com/dashboard/project/qopxlwhyfggwwplrtvoj
+2. Pergi ke Authentication → Providers
+3. Cari "Google" dan klik "Enable"
+4. Add Authorized Client IDs (akan dapat dari Google)
+5. Save
+
+Di Google Cloud Console:
+------------------------
+1. Buka https://console.cloud.google.com
+2. Create new project atau pilih existing
+3. Pergi ke APIs & Services → Credentials
+4. Klik "Create Credentials" → "OAuth 2.0 Client ID"
+5. Application type: Web application
+6. Name: AI Trading Platform
+7. Authorized JavaScript origins:
+   - https://[your-domain].vercel.app
+   - https://qopxlwhyfggwwplrtvoj.supabase.co
+8. Authorized redirect URIs:
+   - https://qopxlwhyfggwwplrtvoj.supabase.co/auth/v1/callback
+9. Create
+10. Copy Client ID dan Client Secret
+11. Paste ke Supabase Provider settings
+12. Save
+
+Test Google OAuth:
+-----------------
+1. Buka aplikasi
+2. Klik "Terusan dengan Google"
+3. Pilih Google account
+4. Authorize
+5. Harus redirect ke dashboard
+
+
+=================================================================
+NEED HELP?
+=================================================================
+
+Jika mengalami masalah:
+
+1. Check TESTING-GUIDE.md untuk detailed testing steps
+2. Check COMPLETION-REPORT.md untuk full documentation
+3. Review build logs di platform dashboard
+4. Verify environment variables spelling
+5. Clear cache dan re-deploy
+
+Platform Support:
+- Vercel: https://vercel.com/docs
+- Railway: https://docs.railway.app
+- Render: https://render.com/docs
+
+Supabase Support:
+- Docs: https://supabase.com/docs
+- Auth: https://supabase.com/docs/guides/auth
+
+
+=================================================================
+SUCCESS!
+=================================================================
+
+Jika semua testing checklist pass, aplikasi sudah siap production!
+
+Deployment URL: https://[your-domain]
+Supabase: https://qopxlwhyfggwwplrtvoj.supabase.co
+Database: 9 tables ready
+Authentication: Email + Google OAuth ready

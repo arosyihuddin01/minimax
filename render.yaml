@@ -1,0 +1,12 @@
+name: ai-trading-platform
+services:
+  - type: web
+    name: ai-trading-platform
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://qopxlwhyfggwwplrtvoj.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
